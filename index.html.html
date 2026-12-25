@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<title>随手比价</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#182230;--muted:#667085;--line:#e7ebf2;--primary:#3568d4;--primary-soft:#edf3ff;--green:#137a4b;--green-soft:#eaf8f0;--orange:#b85c00;--orange-soft:#fff4e6;--red:#bd3030}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding:20px 16px calc(36px + env(safe-area-inset-bottom))}main{max-width:640px;margin:auto}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}.hero h1{font-size:27px;margin:0 0 6px;letter-spacing:-.5px}.hero p{margin:0;color:var(--muted);font-size:13px}.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;padding:10px 12px;font-size:13px;white-space:nowrap}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 5px 18px rgba(20,35,60,.035)}h2{font-size:17px;margin:0 0 14px}h3{font-size:15px;margin:18px 0 10px}label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#fbfcfe;padding:12px 13px;font:inherit;color:var(--text);outline:none;-webkit-appearance:none}input:focus,select:focus,textarea:focus{border-color:var(--primary);background:#fff}textarea{min-height:66px;resize:vertical}.searchrow{display:flex;gap:8px}.searchrow input{flex:1;min-width:0}.btn{border:0;border-radius:12px;padding:12px 14px;font:600 14px inherit;cursor:pointer;background:var(--primary);color:white}.btn.secondary{background:var(--primary-soft);color:var(--primary)}.btn.small{padding:9px 11px;font-size:13px}.btn.ghost{background:#f3f5f8;color:var(--muted)}.platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.platforms a{text-align:center;text-decoration:none;background:var(--primary-soft);color:var(--primary);padding:11px 4px;border-radius:12px;font-size:14px;font-weight:600}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.result{background:var(--green-soft);border:1px solid #ccebd9;border-radius:14px;padding:14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}.result span{font-size:13px;color:var(--green)}.result strong{display:block;font-size:27px;color:var(--green);margin-top:3px}.actions{display:flex;gap:8px;margin-top:12px}.actions .btn{flex:1}.hint{font-size:12px;line-height:1.65;color:var(--muted);margin:10px 0 0}.tabs{display:flex;gap:8px;margin:20px 0 12px}.tab{flex:1;border:0;border-radius:12px;padding:11px;background:transparent;color:var(--muted);font:600 14px inherit}.tab.active{background:var(--text);color:white}.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}.itemhead{display:flex;justify-content:space-between;gap:12px}.itemtitle{font-weight:650;line-height:1.4}.platformtag{font-size:11px;background:var(--primary-soft);color:var(--primary);padding:4px 8px;border-radius:20px;white-space:nowrap;height:fit-content}.price{font-size:22px;font-weight:750;color:var(--green);margin:8px 0 2px}.meta{font-size:12px;color:var(--muted);line-height:1.7;word-break:break-all}.itembottom{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.link{font-size:13px;color:var(--primary);text-decoration:none}.delete{border:0;background:transparent;color:var(--red);font-size:12px;padding:6px}.empty{text-align:center;padding:36px 16px;color:var(--muted);font-size:14px}.empty div{font-size:34px;margin-bottom:10px}.best{border-color:#b9dfca;background:#fbfffd}.summary{font-size:13px;color:var(--muted);margin:0 0 10px}.notice{font-size:12px;color:var(--orange);background:var(--orange-soft);border-radius:12px;padding:11px 13px;line-height:1.6;margin-top:12px}.toast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(15px);background:#182230;color:white;padding:11px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:9;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}[hidden]{display:none!important}
+.mode-tabs{display:flex;gap:8px;margin-bottom:16px}.mode-tabs button{flex:1;border:0;border-radius:12px;padding:11px;background:#f3f5f8;color:var(--muted);font:600 14px inherit}.mode-tabs button.active{background:var(--text);color:#fff}.uploadzone{border:2px dashed #b8c9e5;border-radius:16px;background:#f8faff;padding:24px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.7}.uploadzone strong{display:block;color:var(--primary);font-size:15px;margin-bottom:4px}.uploadzone input{max-width:260px;margin:12px auto 0;padding:8px;background:#fff}.preview{width:100%;max-height:280px;object-fit:contain;border:1px solid var(--line);border-radius:14px;margin-top:12px;background:#fafbfc}.ocr-status{font-size:13px;color:var(--primary);margin:12px 0;line-height:1.6}.ocr-text{font-size:13px!important;line-height:1.6}.ocr-actions{display:flex;gap:8px;margin-top:10px}.ocr-actions .btn{flex:1}.privacy{font-size:12px;color:var(--muted);line-height:1.6;margin:10px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero"><div><h1>随手比价</h1><p>记录各平台优惠，找出当前最低到手价</p></div><button class="iconbtn" id="exportBtn">导出数据</button></header>
+  <section class="card">
+    <h2>快速搜索</h2>
+    <div class="searchrow"><input id="keyword" placeholder="输入商品名称或型号" autocomplete="off"><button class="btn" id="searchBtn">搜索</button></div>
+    <div class="platforms"><a href="#" data-platform="淘宝">淘宝</a><a href="#" data-platform="天猫">天猫</a><a href="#" data-platform="京东">京东</a><a href="#" data-platform="抖音">抖音</a><a href="#" data-platform="拼多多">拼多多</a></div>
+    <p class="hint">复制商品标题和价格后，回到这里录入。不同平台登录后价格可能不同，请以结算页为准。</p>
+  </section>
+  <section class="card" id="inputCard">
+    <h2>添加比价</h2>
+    <div class="mode-tabs"><button class="active" data-mode="text">文字输入</button><button data-mode="image">图片识别</button></div>
+    <div id="textMode">
+    <label for="name">商品名称 / 型号</label><input id="name" placeholder="例如：某品牌空气炸锅 5L">
+    <label for="spec">规格（用于确认同款）</label><input id="spec" placeholder="例如：5L / 黑色 / 官方标配">
+    <div class="grid2"><div><label for="platform">平台</label><select id="platform"><option>淘宝</option><option>天猫</option><option>京东</option><option>抖音</option><option>拼多多</option></select></div><div><label for="price">商品价格（¥）</label><input id="price" type="decimal" inputmode="decimal" placeholder="0.00"></div></div>
+    <div class="grid3"><div><label for="coupon">优惠券（¥）</label><input id="coupon" type="decimal" inputmode="decimal" placeholder="0"></div><div><label for="discount">满减（¥）</label><input id="discount" type="decimal" inputmode="decimal" placeholder="0"></div><div><label for="shipping">运费（¥）</label><input id="shipping" type="decimal" inputmode="decimal" placeholder="0"></div></div>
+    <label for="url">商品链接（可选）</label><input id="url" inputmode="url" placeholder="粘贴商品链接">
+    <div class="result"><div><span>预估到手价</span><strong id="calcPrice">¥0.00</strong></div><button class="btn" id="saveBtn">保存比价</button></div>
+    <div class="notice">“满减”只填本次确定可用的金额；会员价、红包、返现等不确定优惠建议先不扣减。</div>
+    </div>
+    <div id="imageMode" hidden>
+      <div class="uploadzone"><strong>上传或拍摄商品页面</strong>支持价格、优惠券、满减等截图<br><input id="ocrImage" type="file" accept="image/*"></div>
+      <img id="ocrPreview" class="preview" alt="待识别图片预览" hidden>
+      <div id="ocrStatus" class="ocr-status" aria-live="polite"></div>
+      <div id="ocrResultBox" hidden>
+        <label for="ocrText">识别结果（可修改）</label><textarea id="ocrText" class="ocr-text" placeholder="识别文字会显示在这里"></textarea>
+        <div class="ocr-actions"><button class="btn secondary" id="parseOcrBtn">填入比价表单</button><button class="btn ghost" id="reOcrBtn">重新识别</button></div>
+      </div>
+      <p class="privacy">图片优先在你的浏览器内识别，不会主动上传到服务器。首次识别需要联网加载识别组件，速度可能稍慢。识别结果仅供参考，请核对后保存。</p>
+    </div>
+  </section>
+  <div class="tabs"><button class="tab active" data-tab="all">全部记录</button><button class="tab" data-tab="best">最低价</button></div>
+  <p class="summary" id="summary"></p>
+  <section id="list" aria-live="polite"></section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);const KEY='shoushu_bijia_v1';let records=[];let activeTab='all';
+try{records=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(records))records=[]}catch(e){records=[]}
+const money=n=>'¥'+Number(n).toFixed(2);
+function calc(){const p=Math.max(0,+$('price').value||0),c=Math.max(0,+$('coupon').value||0),d=Math.max(0,+$('discount').value||0),s=Math.max(0,+$('shipping').value||0);return Math.max(0,p-c-d+s)}
+function updateCalc(){$('calcPrice').textContent=money(calc())}
+['price','coupon','discount','shipping'].forEach(id=>$(id).addEventListener('input',updateCalc));
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(window._toast);window._toast=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){toast('保存失败，请检查浏览器存储权限')}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function validUrl(u){try{const x=new URL(u);return ['http:','https:'].includes(x.protocol)?x.href:''}catch(e){return ''}}
+function add(){const name=$('name').value.trim();if(!name){toast('请先填写商品名称或型号');$('name').focus();return}records.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,spec:$('spec').value.trim(),platform:$('platform').value,price:+$('price').value||0,coupon:+$('coupon').value||0,discount:+$('discount').value||0,shipping:+$('shipping').value||0,total:calc(),url:validUrl($('url').value.trim()),time:new Date().toLocaleString('zh-CN',{hour12:false})});save();render();['name','spec','price','coupon','discount','shipping','url'].forEach(id=>$(id).value='');updateCalc();toast('已保存');window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+$('saveBtn').onclick=add;
+function render(){const groups={};records.forEach(r=>{const k=r.name+'|'+r.spec;(groups[k]??=[]).push(r)});let items=Object.values(groups).flatMap(g=>{const min=Math.min(...g.map(r=>r.total));return g.map(r=>({...r,best:r.total===min}))});if(activeTab==='best')items=items.filter(r=>r.best);const bestCount=items.filter(r=>r.best).length;$('summary').textContent=records.length?`共 ${records.length} 条记录 · 当前显示 ${items.length} 条${records.length?' · 绿色标记为同款最低价':''}`:'';$('list').innerHTML=items.length?items.map(r=>`<article class="item ${r.best?'best':''}"><div class="itemhead"><div class="itemtitle">${esc(r.name)}</div><span class="platformtag">${esc(r.platform)}</span></div>${r.spec?`<div class="meta">规格：${esc(r.spec)}</div>`:''}<div class="price">${money(r.total)} ${r.best?'<span style="font-size:12px;color:#137a4b">最低价</span>':''}</div><div class="meta">标价 ${money(r.price)} · 优惠 ${money((+r.coupon||0)+(+r.discount||0))} · 运费 ${money(r.shipping||0)}<br>${esc(r.time)}</div><div class="itembottom">${r.url?`<a class="link" href="${esc(r.url)}" target="_blank" rel="noopener">打开商品页 ↗</a>`:'<span class="meta">未添加链接</span>'}<button class="delete" data-id="${r.id}">删除</button></div></article>`).join(''):`<div class="empty"><div>🛒</div>还没有比价记录<br><span style="font-size:12px">先在上方添加一个商品</span></div>`;$('list').querySelectorAll('.delete').forEach(b=>b.onclick=()=>{if(confirm('确定删除这条比价记录吗？')){records=records.filter(r=>r.id!==b.dataset.id);save();render()}})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()});
+function search(){const q=$('keyword').value.trim();if(!q){toast('请输入商品名称');return}const urls={'淘宝':'https://s.taobao.com/search?q=','天猫':'https://list.tmall.com/search_product.htm?q=','京东':'https://search.jd.com/Search?keyword=','抖音':'https://www.douyin.com/search/','拼多多':'https://mobile.yangkeduo.com/search_result.html?search_key='};document.querySelectorAll('[data-platform]').forEach(a=>a.href=(urls[a.dataset.platform]||'https://www.bing.com/search?q=')+encodeURIComponent(q));toast('请选择要打开的平台')}
+$('searchBtn').onclick=search;$('keyword').addEventListener('keydown',e=>{if(e.key==='Enter')search()});document.querySelectorAll('[data-platform]').forEach(a=>a.onclick=e=>{e.preventDefault();search();if($('keyword').value.trim())window.open(a.href,'_blank','noopener')});
+$('exportBtn').onclick=()=>{if(!records.length){toast('暂无数据可导出');return}const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='比价记录-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('已导出备份文件')};
+let selectedImage=null,ocrWorker=null,ocrRunning=false;
+function setMode(mode){document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));$('textMode').hidden=mode!=='text';$('imageMode').hidden=mode!=='image'}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+function loadTesseract(){if(window.Tesseract)return Promise.resolve();return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('识别组件加载失败'));document.head.appendChild(s)})}
+async function runOcr(){if(!selectedImage){toast('请先选择图片');return}if(ocrRunning)return;ocrRunning=true;$('ocrStatus').textContent='正在加载识别组件并识别图片，请稍候…';$('parseOcrBtn').disabled=true;try{await loadTesseract();if(!ocrWorker){$('ocrStatus').textContent='正在初始化中文识别组件…';ocrWorker=await Tesseract.createWorker('chi_sim+eng',1,{logger:m=>{if(m.status==='recognizing text')$('ocrStatus').textContent='正在识别：'+Math.round((m.progress||0)*100)+'%'}})}const ret=await ocrWorker.recognize(selectedImage);$('ocrText').value=(ret.data.text||'').trim();$('ocrResultBox').hidden=false;$('ocrStatus').textContent=$('ocrText').value?'识别完成，请核对下方文字后填入表单。':'未识别到清晰文字，请换一张更清晰的图片。'}catch(e){$('ocrStatus').textContent='识别失败：'+e.message+'。请检查网络，或切换到文字输入。'}finally{ocrRunning=false;$('parseOcrBtn').disabled=false}}
+$('ocrImage').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){toast('请选择图片文件');return}if(file.size>15*1024*1024){toast('图片请小于 15MB');return}selectedImage=file;$('ocrPreview').src=URL.createObjectURL(file);$('ocrPreview').hidden=false;$('ocrResultBox').hidden=true;$('ocrText').value='';runOcr()});
+$('reOcrBtn').onclick=runOcr;
+function labeledAmount(text,labels){for(const label of labels){const re=new RegExp(label+'[^0-9]{0,12}([0-9]+(?:\\.[0-9]{1,2})?)');const m=text.match(re);if(m)return +m[1]}return null}
+$('parseOcrBtn').onclick=()=>{const text=$('ocrText').value.replace(/，/g,'.').replace(/／/g,'/');const all=[...text.matchAll(/[¥￥]?\s*([0-9]+(?:\.[0-9]{1,2})?)\s*元?/g)].map(m=>+m[1]).filter(n=>n>0);const price=labeledAmount(text,['到手价','券后价','售价','现价','价格'])??Math.max(0,...all);const coupon=labeledAmount(text,['优惠券','店铺券','红包'])??0;const full=text.match(/满\s*([0-9]+)\s*减\s*([0-9]+(?:\.[0-9]{1,2})?)/);const discount=full?+full[2]:0;const shipping=labeledAmount(text,['运费'])??0;if(!price){toast('没有找到价格，请手动填写');setMode('text');$('price').focus();return}$('price').value=price.toFixed(2);$('coupon').value=coupon||'';$('discount').value=discount||'';$('shipping').value=shipping||'';updateCalc();setMode('text');toast('已填入，请核对优惠金额');$('name').focus();window.scrollTo({top:$('inputCard').offsetTop-15,behavior:'smooth'})};
+render();
+</script>
+</body>
+</html>
